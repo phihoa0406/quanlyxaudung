@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chọn Cơ Sở Dữ Liệu</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f1f1f1;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 120px;
+            height: 100vh; /* căn giữa theo chiều dọc */
+        }
+
+        .container {
+            max-width: 450px;
+            width: 100%;
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        h2 {
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-size: 22px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;  /* Khoảng cách giữa 2 nút */
+        }
+
+        .btn {
+            padding: 12px 20px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 15px;
+            border: none;
+            cursor: pointer;
+            width: 150px;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: #0056b3;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Chọn Cơ Sở Dữ Liệu</h2>
+
+    <form method="POST">
+
+        <div class="btn-group">
+            <button name="db_mode" value="local" class="btn">Local DB</button>
+            <button name="db_mode" value="global" class="btn">Global DB</button>
+        </div>
+
+    </form>
+</div>
+
+</body>
+</html>

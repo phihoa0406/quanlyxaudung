@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chi tiết công việc</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f1f1f1;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h2 {
+            margin-top: 0;
+        }
+        .info-group {
+            margin-bottom: 15px;
+        }
+        .label {
+            font-weight: bold;
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Chi tiết công việc</h2>
+
+        <div class="info-group">
+            <span class="label">Mã công việc:</span> {{ task.idTask }}
+        </div>
+
+        <div class="info-group">
+            <span class="label">Tên công việc:</span> {{ task.nameTask }}
+        </div>
+
+        <div class="info-group">
+            <span class="label">Mô tả:</span> {{ task.description }}
+        </div>
+
+        <div class="info-group">
+            <span class="label">Ngày bắt đầu:</span> {{ task.startDate }}
+        </div>
+
+        <div class="info-group">
+            <span class="label">Ngày kết thúc:</span> {{ task.endDate }}
+        </div>
+
+        <div class="info-group">
+            <span class="label">Tiến độ:</span> {{ task.progress }}%
+        </div>
+
+        <hr />
+
+        <h3>Người thực hiện</h3>
+
+        <div class="info-group">
+            <span class="label">ID người dùng:</span> {{ task.assignee.id }}
+        </div>
+
+        <div class="info-group">
+            <span class="label">Tên đăng nhập:</span> {{ task.assignee.username }}
+        </div>
+
+    </div>
+</body>
+</html>

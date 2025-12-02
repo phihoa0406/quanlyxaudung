@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thêm Công Việc</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f1f1f1;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #000;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            resize: vertical;
+            height: 100px;
+        }
+
+        .btn-submit {
+            padding: 10px 18px;
+            background: #007bff;
+            color: white;
+            border-radius: 6px;
+            border: none;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .btn-submit:hover {
+            background: #0056b3;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Thêm Công Việc Mới</h2>
+
+        <form method="POST">
+
+            <div class="form-group">
+                <span class="label">Tên công việc</span>
+                <input type="text" name="nameTask" required />
+            </div>
+
+            <div class="form-group">
+                <span class="label">Mô tả</span>
+                <textarea name="description" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <span class="label">Ngày bắt đầu</span>
+                <input type="date" name="startDate" required />
+            </div>
+
+            <div class="form-group">
+                <span class="label">Ngày kết thúc</span>
+                <input type="date" name="endDate" required />
+            </div>
+
+            <div class="form-group">
+                <span class="label">Tiến độ (%)</span>
+                <input type="number" name="progress" step="0.01" value="0" />
+            </div>
+
+            <div class="form-group">
+                <span class="label">ID người phụ trách</span>
+                <input type="number" name="assigneeId" required />
+            </div>
+
+            <div class="form-group">
+                <span class="label">ID dự án</span>
+                <input type="number" name="projectId" value="{{ project_id }}" readonly />
+            </div>
+
+            <button class="btn-submit" type="submit">Thêm Công Việc</button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

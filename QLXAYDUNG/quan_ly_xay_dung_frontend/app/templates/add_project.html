@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thêm Dự Án</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f1f1;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .form-group { margin-bottom: 15px; }
+        .label { font-weight: bold; margin-bottom: 6px; display: block; }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+        .btn-submit {
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .btn-submit:hover { background: #0056b3; }
+    </style>
+</head>
+
+<body>
+<div class="container">
+    <h2>Thêm Dự Án Mới</h2>
+
+    <form method="POST">
+
+        <div class="form-group">
+            <span class="label">Tên dự án</span>
+            <input type="text" name="projectName" required>
+        </div>
+
+        <div class="form-group">
+            <span class="label">Địa điểm</span>
+            <input type="text" name="location" required>
+        </div>
+
+        <div class="form-group">
+            <span class="label">Ngày bắt đầu</span>
+            <input type="date" name="startDate" required>
+        </div>
+
+        <div class="form-group">
+            <span class="label">Ngày kết thúc</span>
+            <input type="date" name="endDate" required>
+        </div>
+
+        <div class="form-group">
+            <span class="label">Trạng thái</span>
+            <select name="status">
+                <option value="1">Đang thực hiện</option>
+                <option value="0">Tạm hoãn</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <span class="label">Ngân sách (VND)</span>
+            <input type="number" name="budget" step="0.01" required>
+        </div>
+
+        <button class="btn-submit" type="submit">Thêm Dự Án</button>
+
+    </form>
+</div>
+</body>
+</html>

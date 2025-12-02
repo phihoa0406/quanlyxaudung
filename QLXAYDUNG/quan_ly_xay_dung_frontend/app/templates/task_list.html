@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Danh sách công việc</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f1f1f1;
+        }
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+        h2 {
+            color: black;
+            margin-bottom: 20px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .task-box {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            transition: 0.2s;
+        }
+        .task-box:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        .label {
+            font-weight: bold;
+        }
+        .btn-add {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 16px;
+            background: #ffc107;
+            color: black;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        .btn-add:hover { background: #e0a800; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Danh sách công việc</h2>
+
+        <a href="/task/add/{{ project_id }}" class="btn-add">+ Thêm công việc</a>
+
+
+        <div class="grid">
+            {% for task in tasks %}
+            <div class="task-box" onclick="window.location.href='/task/detail/{{ task.Task_ID }}'">
+                <div class="info-group">
+                    <span class="label">Mã công việc:</span> {{ task.Task_ID }}
+                </div>
+                <div class="info-group">
+                    <span class="label">Tên công việc:</span> {{ task.Task_Name }}
+                </div>
+                <div class="info-group">
+                    <span class="label">Mô tả:</span> {{ task.Description }}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

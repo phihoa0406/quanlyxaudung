@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <title>Chi tiết dự án</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f1f1f1;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .info-group { margin-bottom: 15px; }
+        .label { font-weight: bold; }
+        .btn {
+            padding: 10px 16px;
+            background: #007bff;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        .btn:hover { background: #0056b3; }
+
+        .phase-box {
+            background: #fafafa;
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border-left: 4px solid #007bff;
+            cursor: pointer;             /* Cho phép click */
+            transition: 0.2s;
+        }
+        .phase-box:hover {
+            background: #f0f7ff;
+            transform: translateX(5px);
+        }
+        .phase-title {
+            font-weight: bold;
+            color: #007bff;
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h2>Chi tiết dự án</h2>
+
+    <div class="info-group"><span class="label">Mã dự án:</span> {{ project.id }}</div>
+    <div class="info-group"><span class="label">Tên dự án:</span> {{ project.projectName }}</div>
+    <div class="info-group"><span class="label">Địa điểm:</span> {{ project.location }}</div>
+    <div class="info-group"><span class="label">Ngày bắt đầu:</span> {{ project.startDate }}</div>
+    <div class="info-group"><span class="label">Ngày kết thúc:</span> {{ project.endDate }}</div>
+    <div class="info-group"><span class="label">Trạng thái:</span> {{ project.status }}</div>
+    <div class="info-group"><span class="label">Ngân sách:</span> {{ project.budget }} VNĐ</div>
+
+    <hr>
+
+    <h3>Danh sách giai đoạn</h3>
+
+    <!-- NÚT THÊM GIAI ĐOẠN -->
+    {% if db_mode == "local" and 'admin' in user_role %}
+    <a href="/phase/add/{{ project.id }}" class="btn">+ Thêm giai đoạn</a>
+        <form action="/project/delete/{{ project.id }}" method="POST" style="display:inline;">
+        <button class="btn" style="background:#dc3545;" onclick="return confirm('Bạn chắc chắn xoá dự án?');">
+            Xoá dự án
+        </button>
+    </form>
+    <br><br>
+    {% endif %}
+
+    {% if phases and phases|length > 0 %}
+        {% for ph in phases %}
+            <!-- Giai đoạn -> Click để chuyển sang trang Task -->
+            <div class="phase-box" onclick="window.location.href='/task/{{ project.id }}'">
+                <div class="phase-title">{{ ph.phaseName }}</div>
+
+                <div><b>Ngày bắt đầu:</b> {{ ph.startDate[:10] }}</div>
+                <div><b>Ngày kết thúc:</b> {{ ph.endDate[:10] }}</div>
+                <div><b>Trạng thái:</b> {{ ph.status }}</div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>Chưa có giai đoạn nào.</p>
+    {% endif %}
+
+    <hr />
+
+</div>
+</body>
+</html>

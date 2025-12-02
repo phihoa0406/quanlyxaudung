@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý người dùng</title>
+
+    <style>
+        body {
+            background: #f4f4f4;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h2 {
+            font-size: 26px;
+            margin-bottom: 20px;
+        }
+
+        .top-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            background: #007bff;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .flash {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .success {
+            background: #e6ffed;
+            color: #0f7a32;
+        }
+
+        .danger {
+            background: #ffe6e6;
+            color: #b02a37;
+        }
+
+        .warning {
+            background: #fff4e5;
+            color: #8a5a00;
+        }
+
+        /* FORM THÊM USER (DẠNG CARD) */
+        .add-user-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .input {
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            flex: 1;
+        }
+
+        /* LIST USER - card style */
+        .user-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .user-card {
+            background: white;
+            padding: 18px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+        }
+
+        .user-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        .user-info {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .delete-btn:hover {
+            opacity: 0.85;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Danh sách người dùng (Region: {{ region }})</h2>
+
+        <!-- FLASH MESSAGE -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, msg in messages %}
+        <div class="flash {{ category }}">{{ msg }}</div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <!-- TOP BUTTONS -->
+        <div class="top-buttons">
+            <a href="{{ url_for('home.index') }}" class="btn">← Quay lại trang chủ</a>
+            <a href="{{ url_for('auth.logout') }}" class="btn">Đăng xuất</a>
+        </div>
+
+        <!-- ADD USER CARD -->
+        <form method="POST" action="{{ url_for('use.add_user') }}" class="add-user-card">
+            <input class="input" type="text" name="username" placeholder="Username" required>
+            <input class="input" type="password" name="password" placeholder="Password" required>
+            <input class="input" type="text" name="firstName" placeholder="firstName (tuỳ chọn)">
+            <input class="input" type="text" name="lastName" placeholder="lastName (tuỳ chọn)">
+            <select class="input" name="role">
+                <option value="" disabled selected>Chọn role</option>
+                <option value="1">admin</option>
+                <option value="2">staff</option>
+                <option value="3">user</option>
+            </select>
+
+            <button class="btn" type="submit">Thêm</button>
+        </form>
+
+        <!-- USER LIST -->
+        <div class="user-list">
+            {% for u in users %}
+            <div class="user-card">
+                <div class="user-title">{{ u.username }}</div>
+                <div class="user-info">Name: {{ u.firstName if u.firstName else "Không có" }}</div>
+                <div class="user-info">Role: {{ u.listRoles[0].nameRole if u.listRoles else "Không có" }}</div>
+
+                <form method="POST" action="{{ url_for('use.delete_user', user_id=u.idUser) }}"
+                    onsubmit="return confirm('Xóa người dùng này?');">
+                    <button class="delete-btn" type="submit">Xóa</button>
+                </form>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+
+</body>
+
+</html>

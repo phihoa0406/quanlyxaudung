@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Trang chủ - Quản lý dự án</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f1f1;
+        }
+
+        .container {
+            width: 90%;
+            margin: 30px auto;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        /* --- Nút chức năng --- */
+        .header-actions {
+            display: inline-block;
+            /* float: right; */
+            margin-top: -5px;
+        }
+
+        .btn {
+            padding: 8px 14px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-left: 10px;
+            font-size: 14px;
+        }
+
+        .btn:hover {
+            background: #0056b3;
+        }
+
+        /* --- Grid dự án --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .project-card {
+            background: #fff;
+            padding: 18px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        .project-desc {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 13px;
+            color: white;
+        }
+
+        .ongoing {
+            background: #28a745;
+        }
+
+        .pending {
+            background: #ffc107;
+        }
+
+        .done {
+            background: #007bff;
+        }
+
+        .date {
+            font-size: 13px;
+            color: #666;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- ======= Thanh tiêu đề + nút chức năng ======= -->
+        <h2>Danh sách dự án</h2>
+
+        <div class="header-actions">
+            <!-- NÚT CHỌN CƠ SỞ (GLOBAL MODE) -->
+            {% if db_mode == "global" %}
+            <a href="{{ url_for('home.select_db', region='BAC') }}" class="btn">Cơ sở Bắc</a>
+            <a href="{{ url_for('home.select_db', region='NAM') }}" class="btn">Cơ sở Nam</a>
+            {% endif %}
+
+            <!-- NÚT CRUD (LOCAL MODE + ADMIN) -->
+            {% if db_mode == "local" and 'admin' in user_role %}
+            <a href="{{ url_for('use.list_users') }}" class="btn">Quản lý người dùng</a>
+            <a href="/add" class="btn">+ Thêm dự án</a>
+            {% endif %}
+
+
+        </div>
+
+        <div style="clear: both;"></div>
+        <!-- ============================================= -->
+
+        <div id="projectGrid" class="grid">
+            {% for p in projects %}
+            <div class="project-card" onclick="window.location.href='/project/{{ p.idProject }}'">
+                <div class="project-title">{{ p.projectName }}</div>
+
+                <div class="project-desc">
+                    {{ p.description if p.description else "Không có mô tả" }}
+                </div>
+
+                <div class="status {{ 'ongoing' if p.status else 'pending' }}">
+                    {{ 'ĐANG LÀM' if p.status else 'TẠM HOÃN' }}
+                </div>
+
+                <div class="date">
+                    Ngày bắt đầu: {{ p.startDate }}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+</body>
+
+</html>
